@@ -98,7 +98,12 @@ fn verify(path: &Path, expected: &str) -> Result<()> {
         }
         hasher.update(&buf[..size]);
     }
-    if format!("{:x}", hasher.finalize()) != expected.to_ascii_lowercase() {
+    let actual: String = hasher
+        .finalize()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    if actual != expected.to_ascii_lowercase() {
         return Err(Error::Invalid("Official runtime checksum mismatch".into()));
     }
     Ok(())
